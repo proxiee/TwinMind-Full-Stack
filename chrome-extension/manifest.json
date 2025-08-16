@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Real-Time Audio Transcription",
+  "version": "1.0.0",
+  "description": "Capture audio from browser tabs and provide real-time transcription with a user-friendly sidepanel interface",
+  
+  "permissions": [
+    "tabCapture",
+    "activeTab",
+    "sidePanel",
+    "storage"
+  ],
+  
+  "optional_permissions": [
+    "microphone",
+    "background"
+  ],
+  
+  "host_permissions": [
+    "https://speech.googleapis.com/*",
+    "https://api.openai.com/*",
+    "https://api.deepgram.com/*",
+    "https://api.fireworks.ai/*"
+  ],
+  
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  
+  "side_panel": {
+    "default_path": "sidepanel/index.html"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-scripts/content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  
+  "action": {
+    "default_title": "Real-Time Audio Transcription",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  
+  "minimum_chrome_version": "88"
+}

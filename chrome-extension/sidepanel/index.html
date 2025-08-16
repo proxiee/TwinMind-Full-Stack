@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Audio Transcription</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">Audio Transcription</h1>
+            <div class="status-indicator" id="statusIndicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span class="status-text" id="statusText">Ready</span>
+            </div>
+        </header>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn btn-primary" id="startBtn">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                Start Recording
+            </button>
+            <button class="btn btn-secondary" id="stopBtn" disabled>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 6h12v12H6z"/>
+                </svg>
+                Stop Recording
+            </button>
+        </div>
+
+        <!-- Timer -->
+        <div class="timer-container">
+            <div class="timer" id="timer">00:00</div>
+            <div class="timer-label">Session Duration</div>
+        </div>
+
+        <!-- Transcription Area -->
+        <div class="transcription-container">
+            <div class="transcription-header">
+                <h3>Live Transcription</h3>
+                <div class="transcription-controls">
+                    <button class="btn btn-small" id="clearBtn" title="Clear transcript">
+                        <svg class="btn-icon-small" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                        </svg>
+                    </button>
+                    <button class="btn btn-small" id="copyBtn" title="Copy transcript">
+                        <svg class="btn-icon-small" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                        </svg>
+                    </button>
+                    <button class="btn btn-small" id="downloadBtn" title="Download transcript">
+                        <svg class="btn-icon-small" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="transcription-content" id="transcriptionContent">
+                <div class="transcription-placeholder">
+                    <svg class="placeholder-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    <p>Click "Start Recording" to begin transcription</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Display -->
+        <div class="error-container" id="errorContainer" style="display: none;">
+            <div class="error-message" id="errorMessage"></div>
+            <button class="btn btn-small" id="dismissError">Dismiss</button>
+        </div>
+
+        <!-- Settings -->
+        <div class="settings">
+            <details class="settings-details">
+                <summary class="settings-summary">
+                    <svg class="settings-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+                    </svg>
+                    Settings
+                </summary>
+                <div class="settings-content">
+                    <div class="setting-item">
+                        <label for="apiSelect">Transcription API:</label>
+                        <select id="apiSelect" class="setting-input">
+                            <option value="google">Google Cloud Speech-to-Text</option>
+                            <option value="openai">OpenAI Whisper</option>
+                            <option value="deepgram">Deepgram</option>
+                            <option value="fireworks">Fireworks</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="chunkSize">Audio Chunk Size (seconds):</label>
+                        <input type="number" id="chunkSize" class="setting-input" value="30" min="5" max="60">
+                    </div>
+                    <div class="setting-item">
+                        <label for="autoScroll">Auto-scroll:</label>
+                        <input type="checkbox" id="autoScroll" class="setting-checkbox" checked>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
